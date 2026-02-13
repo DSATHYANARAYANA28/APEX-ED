@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Apex Ed-Skilling</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth-styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Apex_logo-removebg-preview.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                APEX ED-SKILLING <span class="badge bg-warning text-dark">Admin</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="admin-dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#users">Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">View Site</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome back! Manage your Apex Ed-Skilling platform.</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalFeedback">0</h3>
+                        <p>Total Feedback</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalServices">4</h3>
+                        <p>Services</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-info">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm8.93 4.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Registered Users</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1</h3>
+                        <p>Pending Inquiries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Management Section -->
+    <div class="container mt-5" id="feedback">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Client Feedback Management</h2>
+                <button class="btn btn-primary btn-sm" onclick="refreshFeedback()">Refresh</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Name</th>
+                            <th>Feedback</th>
+                            <th>Photo</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feedbackTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center">Loading feedback...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Management Section -->
+    <div class="container mt-5" id="services">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Services Management</h2>
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addServiceModal">Add Service</button>
+            </div>
+            <div class="row" id="servicesGrid">
+                <div class="col-md-3">
+                    <div class="service-card-admin">
+                        <h5>Corporate Training</h5>
+                        <p>Empowering Minds with Expert Technical Education</p>
+                        <span class="badge bg-success">Active</span>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card-admin">
+                        <h5>In-house Training</h5>
+                        <p>Quality Education, Personalized for You</p>
+                        <span class="badge bg-success">Active</span>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card-admin">
+                        <h5>School Tuitions</h5>
+                        <p>Where Corporate Expertise Meets Learning</p>
+                        <span class="badge bg-success">Active</span>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="service-card-admin">
+                        <h5>HR Services</h5>
+                        <p>Human Resource Solutions for Businesses</p>
+                        <span class="badge bg-success">Active</span>
+                        <div class="service-actions">
+                            <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Management Section -->
+    <div class="container mt-5" id="users">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>User Management</h2>
+                <button class="btn btn-primary btn-sm">Add User</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Admin User</td>
+                            <td>admin@apex.com</td>
+                            <td>Apex Ed-Skilling</td>
+                            <td><span class="badge bg-danger">Admin</span></td>
+                            <td><span class="badge bg-success">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Service Modal -->
+    <div class="modal fade" id="addServiceModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addServiceForm">
+                        <div class="mb-3">
+                            <label class="form-label">Service Title</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-control">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addService()">Add Service</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>&copy; 2025 Apex Ed-Skilling. All rights reserved. | Admin Panel</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load feedback from localStorage and display in admin
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminFeedback();
+            updateStats();
+        });
+
+        function loadAdminFeedback() {
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+            const tbody = document.getElementById('feedbackTableBody');
+            
+            if (feedbacks.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">No feedback yet. <a href="client-feedback.html">View public feedback page</a></td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = feedbacks.map((item, index) => `
+                <tr>
+                    <td>${item.company || 'N/A'}</td>
+                    <td>${item.name || 'Anonymous'}</td>
+                    <td>${item.feedback || 'No feedback text'}</td>
+                    <td>${item.photo ? `<img src="${item.photo}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">` : 'No photo'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteFeedback(${index})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteFeedback(index) {
+            if (confirm('Are you sure you want to delete this feedback?')) {
+                const feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+                feedbacks.splice(index, 1);
+                localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+                loadAdminFeedback();
+                updateStats();
+            }
+        }
+
+        function refreshFeedback() {
+            loadAdminFeedback();
+            updateStats();
+            alert('Feedback refreshed!');
+        }
+
+        function updateStats() {
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            document.getElementById('totalFeedback').textContent = feedbacks.length;
+            document.getElementById('totalUsers').textContent = users.length;
+        }
+
+        function addService() {
+            alert('Service added successfully!');
+            $('#addServiceModal').modal('hide');
+        }
+    </script>
+</body>
+</html>
